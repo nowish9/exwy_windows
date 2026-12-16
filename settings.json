@@ -8,6 +8,10 @@
       { "group": "SUB_DISK",  "setting": "DISKIDLE",    "value": 0,   "why": "Never power down disks while awake" }
     ]
   },
+  "input": {
+    "mouseSpeed": 8,
+    "languages": "en-US=0409:00000410"
+  },
   "registry": [
     { "path": "HKCU:\\Software\\Microsoft\\GameBar", "name": "AutoGameModeEnabled", "type": "DWord", "value": 1, "why": "Game Mode on" },
     { "path": "HKCU:\\System\\GameConfigStore", "name": "GameDVR_Enabled", "type": "DWord", "value": 0, "why": "Xbox Game Bar recording off" },

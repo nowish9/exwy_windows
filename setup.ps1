@@ -40,6 +40,41 @@ function Set-RegValue($r) {
     New-ItemProperty -LiteralPath $r.path -Name $r.name -PropertyType $r.type -Value $value -Force | Out-Null
 }
 
+# Mouse speed (1-20, Windows default 10), applied immediately
+Add-Type -Namespace Native -Name Mouse -MemberDefinition @"
+[DllImport("user32.dll", EntryPoint = "SystemParametersInfoW", SetLastError = true)]
+public static extern bool Get(uint action, uint param, out int value, uint flags);
+[DllImport("user32.dll", EntryPoint = "SystemParametersInfoW", SetLastError = true)]
+public static extern bool Set(uint action, uint param, IntPtr value, uint flags);
+"@
+function Get-MouseSpeed {
+    $speed = 0
+    if (-not [Native.Mouse]::Get(0x70, 0, [ref]$speed, 0)) { throw 'Could not read the mouse speed' }
+    $speed
+}
+function Set-MouseSpeed($speed) {
+    # 3 = save to the user profile and notify running programs
+    if (-not [Native.Mouse]::Set(0x71, 0, [IntPtr][int]$speed, 3)) { throw 'Could not set the mouse speed' }
+}
+
+# Languages as text: "tag=keyboard,keyboard; tag=keyboard". The keyboard is languageId:layoutId,
+# so en-US=0409:00000410 is English with the Italian layout
+function Get-Languages {
+    $list = Get-WinUserLanguageList   # comes back as one list object, so loop instead of piping
+    @(foreach ($l in $list) { "$($l.LanguageTag)=$($l.InputMethodTips -join ',')" }) -join '; '
+}
+function Set-Languages($text) {
+    $list = $null
+    foreach ($entry in $text -split '; ') {
+        $tag, $keyboards = $entry -split '=', 2
+        if ($list) { $list.Add($tag) } else { $list = New-WinUserLanguageList $tag }
+        $language = $list[$list.Count - 1]
+        $language.InputMethodTips.Clear()
+        foreach ($k in $keyboards -split ',') { $language.InputMethodTips.Add($k) }
+    }
+    Set-WinUserLanguageList $list -Force
+}
+
 # High performance is hidden or missing on some PCs; recreate it from the built-in template
 if (-not $Check -and -not ((Invoke-PowerCfg /list) -match $plan)) {
     Invoke-PowerCfg /duplicatescheme $plan $plan | Out-Null
@@ -53,6 +88,10 @@ if ($Restore) {
     foreach ($r in $b.registry) {
         if ($null -ne $r.value) { Set-RegValue $r }
         elseif ($null -ne (Get-RegValue $r)) { Remove-ItemProperty -LiteralPath $r.path -Name $r.name }
+    }
+    if ($b.input) {
+        Set-MouseSpeed $b.input.mouseSpeed
+        Set-Languages $b.input.languages
     }
     Write-Host 'Restored. Sign out and back in to finish.'
     return
@@ -70,8 +109,9 @@ if (-not $Check) {
         if ($seen) { $seen } else { [pscustomobject]@{ path = $r.path; name = $r.name; type = $r.type; value = Get-RegValue $r } }
     })
     $activePlan = if ($old) { $old.activePlan } else { Get-ActivePlan }
+    $inputValues = if ($old.input) { $old.input } else { [pscustomobject]@{ mouseSpeed = Get-MouseSpeed; languages = Get-Languages } }
     New-Item -ItemType Directory -Force (Split-Path $backupFile) | Out-Null
-    [pscustomobject]@{ activePlan = $activePlan; planValues = $planValues; registry = $registry } |
+    [pscustomobject]@{ activePlan = $activePlan; planValues = $planValues; input = $inputValues; registry = $registry } |
         ConvertTo-Json -Depth 5 | Set-Content $backupFile -Encoding UTF8
 }
 
@@ -94,6 +134,10 @@ if ((Invoke-PowerCfg /list) -match $plan) {
     }
 }
 Sync-Setting "Plan: $($config.power.planName)" (Get-ActivePlan) $plan { Invoke-PowerCfg /setactive $plan | Out-Null } { Get-ActivePlan }
+
+Write-Host 'Mouse and keyboard'
+Sync-Setting 'Mouse speed' (Get-MouseSpeed) $config.input.mouseSpeed { Set-MouseSpeed $config.input.mouseSpeed } { Get-MouseSpeed }
+Sync-Setting 'Languages and keyboards' (Get-Languages) $config.input.languages { Set-Languages $config.input.languages } { Get-Languages }
 
 Write-Host 'Registry'
 foreach ($r in $config.registry) {

@@ -27,7 +27,8 @@ Run it as your normal user, not as administrator. App installers may ask for per
 
 ## Files
 
-- `settings.json`: power and registry settings, each with a reason. Edit this to change the setup.
+- `settings.json`: power, mouse, keyboard and registry settings. Edit this to change the setup.
+  Windows stays in English (`en-US`) with only the Italian keyboard. Mouse speed is 1-20.
 - `apps.json`: winget apps to install.
 - `backups\`: each PC's original values. Not committed.
 
