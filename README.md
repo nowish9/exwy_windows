@@ -38,6 +38,11 @@ Run it as your normal user, not as administrator. App installers may ask for per
   pair sets the limit. The two kits are mixed, so run a memory test afterwards. If the PC is
   unstable or doesn't start, go back to Auto.
 - **GPU driver:** install the current NVIDIA driver for the GTX 1070 from nvidia.com.
+- **Sleep:** automatic sleep is off because this PC crashed both times it tried to sleep
+  (17 Dec 2026, "Kernel-Power 41"). Don't use Start > Sleep until that is fixed. `-Restore` goes
+  back to the Balanced plan, which sleeps after 15 minutes, so turn sleep off there too.
+- **Network:** use an Ethernet cable if possible. Otherwise try the built-in Wi-Fi 6 card
+  ("Wi-Fi 2", needs the motherboard antennas) instead of the USB adapter.
 - **Razer Cortex:** not in `apps.json`; install it from razer.com if wanted.
 
 ## Left alone on purpose

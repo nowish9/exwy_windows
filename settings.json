@@ -4,7 +4,7 @@
     "planName": "High performance",
     "settings": [
       { "group": "SUB_VIDEO", "setting": "VIDEOIDLE",   "value": 600, "why": "Turn the screen off after 10 minutes" },
-      { "group": "SUB_SLEEP", "setting": "STANDBYIDLE", "value": 900, "why": "Sleep after 15 minutes" },
+      { "group": "SUB_SLEEP", "setting": "STANDBYIDLE", "value": 0,   "why": "Never sleep automatically (sleep crashes this PC)" },
       { "group": "SUB_DISK",  "setting": "DISKIDLE",    "value": 0,   "why": "Never power down disks while awake" }
     ]
   },
@@ -26,6 +26,7 @@
     { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "name": "EnableAeroPeek", "type": "DWord", "value": 0, "why": "Peek at desktop off" },
     { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "name": "EnableTransparency", "type": "DWord", "value": 0, "why": "Transparency effects off" },
 
+    { "path": "HKCU:\\Software\\Classes\\Local Settings\\Software\\Microsoft\\Windows\\CurrentVersion\\AppModel\\SystemAppData\\MSTeams_8wekyb3d8bbwe\\TeamsTfwStartupTask", "name": "State", "type": "DWord", "value": 1, "why": "Teams does not start with Windows" },
     { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SilentInstalledAppsEnabled", "type": "DWord", "value": 0, "why": "No automatic install of suggested apps" },
     { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SystemPaneSuggestionsEnabled", "type": "DWord", "value": 0, "why": "No suggested apps in Start" },
     { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SoftLandingEnabled", "type": "DWord", "value": 0, "why": "No Windows tips" }
