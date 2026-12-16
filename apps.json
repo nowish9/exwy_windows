@@ -1,0 +1,9 @@
+[
+  { "id": "Git.Git" },
+  { "id": "Microsoft.VisualStudioCode" },
+  { "id": "Notepad++.Notepad++" },
+  { "id": "Google.Chrome" },
+  { "id": "Anthropic.Claude" },
+  { "id": "Blizzard.BattleNet", "location": "C:\\Program Files (x86)\\Battle.net" },
+  { "id": "RazerInc.RazerInstaller.Synapse4" }
+]

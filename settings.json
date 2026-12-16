@@ -1,0 +1,26 @@
+{
+  "power": {
+    "plan": "8c5e7fda-e8bf-4a96-9a85-a6e23a8c635c",
+    "planName": "High performance",
+    "settings": [
+      { "group": "SUB_VIDEO", "setting": "VIDEOIDLE",   "value": 600, "why": "Turn the screen off after 10 minutes" },
+      { "group": "SUB_SLEEP", "setting": "STANDBYIDLE", "value": 900, "why": "Sleep after 15 minutes" },
+      { "group": "SUB_DISK",  "setting": "DISKIDLE",    "value": 0,   "why": "Never power down disks while awake" }
+    ]
+  },
+  "registry": [
+    { "path": "HKCU:\\Software\\Microsoft\\GameBar", "name": "AutoGameModeEnabled", "type": "DWord", "value": 1, "why": "Game Mode on" },
+    { "path": "HKCU:\\System\\GameConfigStore", "name": "GameDVR_Enabled", "type": "DWord", "value": 0, "why": "Xbox Game Bar recording off" },
+    { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\GameDVR", "name": "AppCaptureEnabled", "type": "DWord", "value": 0, "why": "Xbox Game Bar recording off" },
+
+    { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\VisualEffects", "name": "VisualFXSetting", "type": "DWord", "value": 3, "why": "Visual effects: custom" },
+    { "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics", "name": "MinAnimate", "type": "String", "value": "0", "why": "Window minimize/maximize animation off" },
+    { "path": "HKCU:\\Control Panel\\Desktop", "name": "MenuShowDelay", "type": "String", "value": "100", "why": "Menus open faster (default 400 ms)" },
+    { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "TaskbarAnimations", "type": "DWord", "value": 0, "why": "Taskbar animations off" },
+    { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "name": "EnableTransparency", "type": "DWord", "value": 0, "why": "Transparency effects off" },
+
+    { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SilentInstalledAppsEnabled", "type": "DWord", "value": 0, "why": "No automatic install of suggested apps" },
+    { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SystemPaneSuggestionsEnabled", "type": "DWord", "value": 0, "why": "No suggested apps in Start" },
+    { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SoftLandingEnabled", "type": "DWord", "value": 0, "why": "No Windows tips" }
+  ]
+}
