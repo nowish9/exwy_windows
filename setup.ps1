@@ -36,7 +36,8 @@ function Get-RegValue($r) {
 }
 function Set-RegValue($r) {
     if (-not (Test-Path -LiteralPath $r.path)) { New-Item -Path $r.path -Force | Out-Null }
-    New-ItemProperty -LiteralPath $r.path -Name $r.name -PropertyType $r.type -Value $r.value -Force | Out-Null
+    $value = if ($r.type -eq 'Binary') { , [byte[]]$r.value } else { $r.value }
+    New-ItemProperty -LiteralPath $r.path -Name $r.name -PropertyType $r.type -Value $value -Force | Out-Null
 }
 
 # High performance is hidden or missing on some PCs; recreate it from the built-in template

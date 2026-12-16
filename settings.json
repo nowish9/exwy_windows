@@ -17,6 +17,13 @@
     { "path": "HKCU:\\Control Panel\\Desktop\\WindowMetrics", "name": "MinAnimate", "type": "String", "value": "0", "why": "Window minimize/maximize animation off" },
     { "path": "HKCU:\\Control Panel\\Desktop", "name": "MenuShowDelay", "type": "String", "value": "100", "why": "Menus open faster (default 400 ms)" },
     { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "TaskbarAnimations", "type": "DWord", "value": 0, "why": "Taskbar animations off" },
+    { "path": "HKCU:\\Control Panel\\Desktop", "name": "UserPreferencesMask", "type": "Binary", "value": [144, 18, 7, 128, 16, 0, 0, 0], "why": "Shadows under windows on; menu, tooltip, list and control effects off" },
+    { "path": "HKCU:\\Control Panel\\Desktop", "name": "FontSmoothing", "type": "String", "value": "2", "why": "Smooth edges of screen fonts on" },
+    { "path": "HKCU:\\Control Panel\\Desktop", "name": "DragFullWindows", "type": "String", "value": "0", "why": "Show window contents while dragging off" },
+    { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "IconsOnly", "type": "DWord", "value": 1, "why": "Icons instead of thumbnails" },
+    { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ListviewAlphaSelect", "type": "DWord", "value": 0, "why": "Translucent selection rectangle off" },
+    { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer\\Advanced", "name": "ListviewShadow", "type": "DWord", "value": 0, "why": "Shadows on desktop icon labels off" },
+    { "path": "HKCU:\\Software\\Microsoft\\Windows\\DWM", "name": "EnableAeroPeek", "type": "DWord", "value": 0, "why": "Peek at desktop off" },
     { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\Themes\\Personalize", "name": "EnableTransparency", "type": "DWord", "value": 0, "why": "Transparency effects off" },
 
     { "path": "HKCU:\\Software\\Microsoft\\Windows\\CurrentVersion\\ContentDeliveryManager", "name": "SilentInstalledAppsEnabled", "type": "DWord", "value": 0, "why": "No automatic install of suggested apps" },
